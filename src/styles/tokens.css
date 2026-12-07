@@ -1,0 +1,223 @@
+
+:root {
+  /* =========================
+     BRAND COLORS
+  ========================= */
+
+  --cp-primary: #27658a;
+  --cp-primary-hover: #1b4d6b;
+  --cp-primary-soft: #dde8ee;
+
+  --cp-brand: #142d40;
+  --cp-accent: #445a4e;
+  --cp-accent-soft: #e3ebe3;
+
+  /* =========================
+     SEMANTIC COLORS
+  ========================= */
+
+  --cp-background: #f3f1e9;
+  --cp-surface: #fcfbf7;
+  --cp-surface-muted: #eae8df;
+
+  --cp-text: #142d40;
+  --cp-text-muted: #52616b;
+  --cp-border: #d4d9d7;
+
+  --cp-on-primary: #ffffff;
+
+  /* =========================
+     STATUS COLORS
+  ========================= */
+
+  --cp-success: #326344;
+  --cp-success-soft: #e3ebe3;
+
+  --cp-error: #b91c1c;
+  --cp-error-soft: #fee2e2;
+
+  --cp-warning: #92400e;
+  --cp-warning-soft: #fef3c7;
+
+  --cp-focus: #27658a;
+
+  /* =========================
+     GRADIENTS
+  ========================= */
+
+  --gradient-hero: linear-gradient(
+    120deg,
+    #f3f1e9,
+    #e8edf0
+  );
+
+  --gradient-blue: linear-gradient(
+    135deg,
+    #f4f5f2,
+    #dde8ee
+  );
+
+  --gradient-mint: linear-gradient(
+    135deg,
+    #f0f3ed,
+    #dce6dd
+  );
+
+  --gradient-brand: linear-gradient(
+    135deg,
+    #142d40,
+    #27658a,
+    #445a4e
+  );
+
+  /* =========================
+     TYPOGRAPHY
+  ========================= */
+
+  --font-family: "Manrope Variable", sans-serif;
+
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 1rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+
+  --font-heading: clamp(1.75rem, 4vw, 3rem);
+  --font-page: clamp(2rem, 5vw, 4rem);
+  --font-hero: clamp(2rem, 4.8vw, 4rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* =========================
+     SPACING
+  ========================= */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --section-spacing: clamp(3rem, 6vw, 6rem);
+  --container-padding: clamp(1rem, 3vw, 3rem);
+
+  /* =========================
+     BORDER RADIUS
+  ========================= */
+
+  --cp-radius-sm: 8px;
+  --cp-radius-md: 12px;
+  --cp-radius-lg: 16px;
+  --cp-radius-card: 24px;
+  --cp-radius-panel: 32px;
+  --cp-radius-hero: 40px;
+  --cp-radius-pill: 9999px;
+
+  /* =========================
+     SHADOWS
+  ========================= */
+
+  --cp-shadow-sm: 0 2px 8px rgb(20 45 64 / 0.04);
+  --cp-shadow-card: 0 8px 24px rgb(20 45 64 / 0.06);
+  --cp-shadow-hover: 0 12px 32px rgb(20 45 64 / 0.1);
+  --cp-shadow-floating: 0 20px 40px rgb(20 45 64 / 0.12);
+
+  /* =========================
+     LAYOUT
+  ========================= */
+
+  --container-max: 1440px;
+  --content-max: 1200px;
+  --navbar-height: 80px;
+
+  /* =========================
+     TRANSITIONS
+  ========================= */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cp-primary: #78b2d3;
+  --cp-primary-hover: #a2cce3;
+  --cp-primary-soft: #203c50;
+
+  --cp-brand: #dce9ef;
+  --cp-accent: #9db6a6;
+  --cp-accent-soft: #263b33;
+
+  --cp-background: #101c25;
+  --cp-surface: #192a36;
+  --cp-surface-muted: #233744;
+
+  --cp-text: #f3f1e9;
+  --cp-text-muted: #b5c3cb;
+  --cp-border: #3c505e;
+
+  --cp-on-primary: #101c25;
+
+  --cp-success: #a5d6b5;
+  --cp-success-soft: #263b33;
+
+  --cp-error: #fca5a5;
+  --cp-error-soft: #421e26;
+
+  --cp-warning: #fcd34d;
+  --cp-warning-soft: #422e16;
+
+  --cp-focus: #a2cce3;
+
+  --gradient-hero: linear-gradient(
+    120deg,
+    #101c25,
+    #203c50
+  );
+
+  --gradient-blue: linear-gradient(
+    135deg,
+    #192a36,
+    #25465d
+  );
+
+  --gradient-mint: linear-gradient(
+    135deg,
+    #1c3029,
+    #304a3e
+  );
+
+  --gradient-brand: linear-gradient(
+    135deg,
+    #203c50,
+    #27658a,
+    #445a4e
+  );
+
+  --cp-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.15);
+  --cp-shadow-card: 0 8px 24px rgb(0 0 0 / 0.2);
+  --cp-shadow-hover: 0 12px 32px rgb(0 0 0 / 0.3);
+  --cp-shadow-floating: 0 20px 40px rgb(0 0 0 / 0.35);
+}

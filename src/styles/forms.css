@@ -1,0 +1,230 @@
+
+/* =========================
+   PRICING RANGE INPUT
+========================= */
+
+.pricing-range {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: block;
+  height: 8px;
+  border-radius: var(--cp-radius-pill);
+
+  background: linear-gradient(
+    to right,
+    var(--cp-primary) 0%,
+    var(--cp-primary) var(--range-progress, 0%),
+    var(--cp-border) var(--range-progress, 0%),
+    var(--cp-border) 100%
+  );
+
+  cursor: pointer;
+  margin-block: 14px;
+}
+
+/* Chrome, Edge and Safari */
+
+.pricing-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+  border: 3px solid var(--cp-surface);
+  background: var(--cp-primary);
+
+  box-shadow:
+    0 0 0 1px var(--cp-primary),
+    0 3px 8px rgb(0 0 0 / 0.15);
+
+  transition:
+    transform var(--transition-fast);
+}
+
+/* Firefox */
+
+.pricing-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+  border: 3px solid var(--cp-surface);
+  background: var(--cp-primary);
+
+  box-shadow: 0 0 0 1px var(--cp-primary);
+}
+
+.pricing-range:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.pricing-range:focus-visible {
+  outline: 3px solid var(--cp-focus);
+  outline-offset: 12px;
+}
+
+/* =========================
+   CHECKBOXES
+========================= */
+
+.pricing-checkbox {
+  width: 22px;
+  height: 22px;
+
+  accent-color: var(--cp-primary);
+  cursor: pointer;
+}
+
+.pricing-checkbox:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 4px;
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-range::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .pricing-range:hover::-webkit-slider-thumb {
+    transform: none;
+  }
+}
+
+/* =========================
+   CONTACT FORM CONTROLS
+========================= */
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+
+  padding: 0.875rem 1rem;
+
+  font-size: 1rem;
+  line-height: 1.5;
+
+  color: var(--cp-text);
+  background-color: var(--cp-background);
+
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-md);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--cp-text-muted);
+  opacity: 1;
+}
+
+.form-control:hover {
+  border-color: var(--cp-text-muted);
+}
+
+.form-control:focus {
+  border-color: var(--cp-primary);
+
+  box-shadow: 0 0 0 3px
+    color-mix(
+      in srgb,
+      var(--cp-primary) 16%,
+      transparent
+    );
+
+  outline: none;
+}
+
+.form-control:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 2px;
+}
+
+.form-control-error {
+  border-color: var(--cp-error);
+}
+
+.form-control-error:hover {
+  border-color: var(--cp-error);
+}
+
+.form-control-error:focus {
+  border-color: var(--cp-error);
+
+  box-shadow: 0 0 0 3px
+    color-mix(
+      in srgb,
+      var(--cp-error) 12%,
+      transparent
+    );
+}
+
+textarea.form-control {
+  min-height: 140px;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+.form-control option {
+  background-color: var(--cp-surface);
+  color: var(--cp-text);
+}
+
+/* =========================
+   CONSENT CHECKBOX
+========================= */
+
+.contact-checkbox {
+  width: 21px;
+  height: 21px;
+
+  accent-color: var(--cp-primary);
+  cursor: pointer;
+}
+
+.contact-checkbox:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 4px;
+}
+
+/* =========================
+   SUCCESS ANIMATION
+========================= */
+
+@keyframes contact-success {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-success {
+  animation: contact-success 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-control {
+    transition: none;
+  }
+
+  .contact-success {
+    animation: none;
+  }
+}

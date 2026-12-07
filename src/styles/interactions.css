@@ -1,0 +1,259 @@
+
+/* =========================
+   INTERACTION DESIGN SYSTEM
+========================= */
+
+/* Cards */
+
+.interactive-card {
+  transition:
+    translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+/* Preserve the staggered reveal animation */
+
+.reveal.interactive-card {
+  transition-delay:
+    0ms,
+    var(--reveal-delay, 0ms),
+    var(--reveal-delay, 0ms),
+    0ms,
+    0ms;
+}
+
+/* Icons */
+
+.interactive-icon,
+.interactive-icon-filled {
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* Decorative visuals */
+
+.interactive-visual {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+/* FAQ controls */
+
+.faq-toggle {
+  transition:
+    transform 300ms ease,
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+details[open] .faq-toggle {
+  background-color: var(--cp-primary);
+  color: var(--cp-on-primary);
+}
+
+/* Buttons */
+
+.interactive-button {
+  transition:
+    transform 250ms ease,
+    background-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+/* Animated arrows */
+
+.interactive-arrow,
+.interactive-button svg {
+  transition: transform 250ms ease;
+}
+
+/* Animated links */
+
+.interactive-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.interactive-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background-color: var(--cp-primary);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 250ms ease;
+}
+
+/* =========================
+   DESKTOP HOVER EFFECTS
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .interactive-card:hover {
+    translate: 0 -5px;
+    box-shadow: var(--cp-shadow-hover);
+    border-color: var(--cp-primary);
+  }
+
+  .interactive-card:hover .interactive-icon {
+    transform: rotate(-8deg) scale(1.12);
+  }
+
+  .interactive-card:hover .interactive-icon-filled {
+    transform: rotate(-8deg) scale(1.1);
+    background-color: var(--cp-primary);
+    color: var(--cp-on-primary);
+  }
+
+  .interactive-card:hover .interactive-visual {
+    transform: translateY(-7px) scale(1.025);
+  }
+
+  /* Contact icons without card elevation */
+
+  .contact-benefit:hover {
+    translate: none;
+    box-shadow: none;
+  }
+
+  /* FAQ */
+
+  summary:hover .faq-toggle {
+    transform: scale(1.1);
+    background-color: var(--cp-primary);
+    color: var(--cp-on-primary);
+  }
+
+  /* Buttons */
+
+  .interactive-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cp-shadow-card);
+  }
+
+  .interactive-button:hover .interactive-arrow,
+  .interactive-button:hover .lucide-arrow-up-right {
+    transform: translate(3px, -3px);
+  }
+
+  /* Footer links */
+
+  .interactive-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================
+   TOUCH AND PRESS FEEDBACK
+========================= */
+
+.interactive-button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (hover: none) {
+
+  .interactive-card:active {
+    box-shadow: var(--cp-shadow-card);
+  }
+
+  .interactive-card:active .interactive-icon {
+    transform: scale(1.1);
+  }
+
+  .interactive-card:active .interactive-icon-filled {
+    transform: scale(1.1);
+    background-color: var(--cp-primary);
+    color: var(--cp-on-primary);
+  }
+
+  .interactive-card:active .interactive-visual {
+    transform: translateY(-4px);
+  }
+
+  .contact-benefit:active {
+    box-shadow: none;
+  }
+
+  summary:active .faq-toggle {
+    transform: scale(0.9);
+    background-color: var(--cp-primary);
+    color: var(--cp-on-primary);
+  }
+}
+
+/* =========================
+   KEYBOARD FEEDBACK
+========================= */
+
+.interactive-card:focus-within {
+  border-color: var(--cp-primary);
+}
+
+.interactive-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+summary:focus-visible .faq-toggle {
+  background-color: var(--cp-primary);
+  color: var(--cp-on-primary);
+}
+
+.interactive-button:focus-visible {
+  box-shadow: var(--cp-shadow-card);
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .interactive-card,
+  .interactive-icon,
+  .interactive-icon-filled,
+  .interactive-visual,
+  .interactive-button,
+  .interactive-arrow,
+  .interactive-button svg,
+  .faq-toggle,
+  .faq-toggle svg,
+  .interactive-link::after {
+    transition: none !important;
+  }
+
+  .interactive-card,
+  .interactive-icon,
+  .interactive-icon-filled,
+  .interactive-visual,
+  .interactive-button,
+  .interactive-arrow,
+  .interactive-button svg,
+  .faq-toggle {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+
+  .reveal.interactive-card {
+    opacity: 1;
+  }
+
+}
