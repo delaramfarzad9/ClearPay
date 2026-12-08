@@ -107,12 +107,12 @@ export default function PlanComparison() {
 
           </p>
 
-          <div
-            role="region"
-            aria-label="Scrollable pricing comparison"
-            tabIndex={0}
-            className="overflow-x-auto rounded-panel border border-line bg-surface shadow-card"
-          >
+       <div
+  role="region"
+  aria-label="Scrollable pricing comparison"
+  tabIndex={0}
+  className="relative overflow-x-auto rounded-panel border border-line bg-surface shadow-card"
+>
 
             <table className="w-full min-w-[620px] border-collapse text-sm">
 
