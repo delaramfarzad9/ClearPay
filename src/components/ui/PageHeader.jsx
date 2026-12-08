@@ -2,6 +2,7 @@
 import { useId } from "react";
 
 import Reveal from "./Reveal";
+import EngravedRibbon from "./EngravedRibbon";
 
 export default function PageHeader({
   eyebrow,
@@ -9,6 +10,7 @@ export default function PageHeader({
   accent,
   description,
   align = "left",
+  showRibbon = false,
 }) {
   const headingId = useId();
 
@@ -21,11 +23,22 @@ export default function PageHeader({
   return (
     <section
       aria-labelledby={headingId}
-      className="pb-10 pt-12 sm:pb-12 sm:pt-20 lg:pb-16 lg:pt-24"
+      className="relative isolate overflow-hidden pb-10 pt-12 sm:pb-12 sm:pt-20 lg:pb-16 lg:pt-24"
     >
+
+      {/* Optional signature engraved ribbon */}
+
+      {showRibbon && (
+       <EngravedRibbon
+  className="absolute left-1/2 top-1/2 h-full w-[1200px] -translate-x-1/2 -translate-y-1/2 text-primary opacity-15 dark:opacity-25 xl:w-[1600px]"
+/>
+      )}
+
       <div className="content-container">
 
-        <Reveal className={`min-w-0 max-w-4xl ${alignment}`}>
+        <Reveal
+          className={`min-w-0 max-w-4xl ${alignment}`}
+        >
 
           {/* Eyebrow */}
 
@@ -91,6 +104,7 @@ export default function PageHeader({
         </Reveal>
 
       </div>
+
     </section>
   );
 }

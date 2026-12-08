@@ -12,18 +12,18 @@ import FinalCTA from "../components/sections/FinalCTA";
 import { plans } from "../data/pricing";
 
 export default function Pricing() {
-  const [selectedPlan, setSelectedPlan] = useState("growth");
+  const [selectedPlan, setSelectedPlan] =
+    useState("growth");
 
   function handlePlanSelect(planId) {
     setSelectedPlan(planId);
 
-    const calculator = document.getElementById("calculator");
+    const calculator =
+      document.getElementById("calculator");
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-
-    // Focus the newly selected plan after React updates.
 
     requestAnimationFrame(() => {
       calculator
@@ -33,7 +33,9 @@ export default function Pricing() {
         ?.focus({ preventScroll: true });
 
       calculator?.scrollIntoView({
-        behavior: prefersReducedMotion ? "instant" : "smooth",
+        behavior: prefersReducedMotion
+          ? "instant"
+          : "smooth",
         block: "start",
       });
     });
@@ -42,7 +44,7 @@ export default function Pricing() {
   return (
     <>
 
-      {/* Page introduction */}
+      {/* Plans page hero */}
 
       <PageHeader
         eyebrow="Simple and transparent"
@@ -50,6 +52,7 @@ export default function Pricing() {
         accent="More possibilities."
         description="Flexible payment plans designed to support your business, wherever your next move takes you."
         align="center"
+        showRibbon
       />
 
       {/* Pricing plans */}
@@ -60,7 +63,10 @@ export default function Pricing() {
       >
         <div className="content-container">
 
-          <h2 id="plans-heading" className="sr-only">
+          <h2
+            id="plans-heading"
+            className="sr-only"
+          >
             Choose your pricing plan
           </h2>
 
@@ -100,11 +106,11 @@ export default function Pricing() {
         onPlanChange={setSelectedPlan}
       />
 
-      {/* Detailed comparison */}
+      {/* Plan comparison table */}
 
       <PlanComparison />
 
-      {/* Shared final CTA */}
+      {/* Final CTA */}
 
       <FinalCTA />
 

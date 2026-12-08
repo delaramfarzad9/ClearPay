@@ -1,8 +1,17 @@
+
 import cardImage from "../../assets/images/clearpay-midnight-card.webp";
+
+import EngravedRibbon from "../ui/EngravedRibbon";
 
 export default function HeroVisual() {
   return (
-    <div className="relative flex min-w-0 w-full items-center justify-center py-8">
+    <div className="relative flex w-full min-w-0 items-center justify-center py-8">
+
+      {/* Signature engraved ribbon */}
+
+      <EngravedRibbon
+        className="absolute inset-x-0 inset-y-0 h-full w-full text-primary opacity-40 lg:-inset-x-[12%] lg:w-[124%]"
+      />
 
       {/* Floating metallic card */}
 

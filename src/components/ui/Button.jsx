@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 const variants = {
   primary:
-    "bg-primary text-on-primary border-transparent hover:bg-primary-hover",
+    "bg-cta text-cta-text border-transparent hover:bg-cta-hover",
 
   secondary:
     "bg-surface text-foreground border-line hover:bg-primary-soft hover:border-primary",

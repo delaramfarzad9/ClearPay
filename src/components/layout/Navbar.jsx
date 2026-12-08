@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -8,6 +7,7 @@ import Button from "../ui/Button";
 import ThemeToggle from "../ui/ThemeToggle";
 
 const navLinks = [
+  { name: "Home", path: "/" },
   { name: "Products", path: "/features" },
   { name: "Plans", path: "/pricing" },
   { name: "Contact", path: "/contact" },
@@ -83,14 +83,17 @@ export default function Navbar() {
      CLOSE ON NAVIGATION
   ========================= */
 
-  useEffect(() => {
-    if (dialogRef.current?.open) {
-      dialogRef.current.close();
-    }
+/* =========================
+   CLOSE ON NAVIGATION
+========================= */
 
-    setIsOpen(false);
-  }, [pathname]);
+useEffect(() => {
+  const dialog = dialogRef.current;
 
+  if (dialog?.open) {
+    dialog.close();
+  }
+}, [pathname]);
   /* =========================
      LOCK BACKGROUND SCROLL
   ========================= */
@@ -98,8 +101,7 @@ export default function Navbar() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow =
-      document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
 
@@ -113,9 +115,7 @@ export default function Navbar() {
   ========================= */
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(min-width: 768px)"
-    );
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
 
     function handleResize(event) {
       if (event.matches) {
@@ -123,16 +123,10 @@ export default function Navbar() {
       }
     }
 
-    mediaQuery.addEventListener(
-      "change",
-      handleResize
-    );
+    mediaQuery.addEventListener("change", handleResize);
 
     return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleResize
-      );
+      mediaQuery.removeEventListener("change", handleResize);
     };
   }, []);
 
@@ -143,28 +137,20 @@ export default function Navbar() {
   function handleMenuKeyDown(event) {
     if (event.key !== "Tab") return;
 
-    const focusableElements =
-      dialogRef.current?.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
-      );
+    const focusableElements = dialogRef.current?.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
+    );
 
     if (!focusableElements?.length) return;
 
     const firstElement = focusableElements[0];
 
-    const lastElement =
-      focusableElements[focusableElements.length - 1];
+    const lastElement = focusableElements[focusableElements.length - 1];
 
-    if (
-      event.shiftKey &&
-      document.activeElement === firstElement
-    ) {
+    if (event.shiftKey && document.activeElement === firstElement) {
       event.preventDefault();
       lastElement.focus();
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === lastElement
-    ) {
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
       event.preventDefault();
       firstElement.focus();
     }
@@ -183,27 +169,20 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-xl transition-shadow duration-300 ${
-        isScrolled
-          ? "border-line shadow-sm"
-          : "border-transparent"
+        isScrolled ? "border-line shadow-sm" : "border-transparent"
       }`}
     >
-
       <div className="content-container">
-
         <div className="flex min-h-20 items-center justify-between gap-3">
-
           {/* Logo and desktop navigation */}
 
           <div className="flex min-w-0 items-center gap-8 lg:gap-12">
-
             <Logo />
 
             <nav
               aria-label="Main navigation"
               className="hidden items-center gap-6 md:flex lg:gap-8"
             >
-
               {navLinks.map((link) => (
                 <NavLink
                   key={link.path}
@@ -219,25 +198,20 @@ export default function Navbar() {
                   {link.name}
                 </NavLink>
               ))}
-
             </nav>
-
           </div>
 
           {/* Navbar actions */}
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-
             <ThemeToggle />
 
             {/* Desktop-only CTA */}
 
             <div className="hidden md:block">
-
               <Button to="/contact" size="sm">
                 Get started
               </Button>
-
             </div>
 
             {/* Mobile menu trigger */}
@@ -252,19 +226,10 @@ export default function Navbar() {
               aria-controls="mobile-navigation"
               className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-primary-soft md:hidden"
             >
-
-              <Menu
-                size={25}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-
+              <Menu size={25} strokeWidth={1.8} aria-hidden="true" />
             </button>
-
           </div>
-
         </div>
-
       </div>
 
       {/* =========================
@@ -281,23 +246,17 @@ export default function Navbar() {
         onClick={handleBackdropClick}
         className="mobile-navigation-dialog"
       >
-
         <div className="mobile-navigation-panel">
-
           {/* Mobile menu header */}
 
           <div className="border-b border-line">
-
             <div className="content-container">
-
               <div className="flex min-h-20 items-center justify-between gap-3">
-
                 <div onClick={closeMenu}>
                   <Logo />
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-
                   <ThemeToggle />
 
                   <button
@@ -307,21 +266,11 @@ export default function Navbar() {
                     aria-label="Close navigation menu"
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors hover:bg-primary hover:text-on-primary"
                   >
-
-                    <X
-                      size={24}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-
+                    <X size={24} strokeWidth={1.8} aria-hidden="true" />
                   </button>
-
                 </div>
-
               </div>
-
             </div>
-
           </div>
 
           {/* Navigation links */}
@@ -330,19 +279,13 @@ export default function Navbar() {
             aria-label="Mobile navigation"
             className="content-container py-8"
           >
-
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
               Explore ClearPay
             </p>
 
             <ul>
-
               {navLinks.map((link) => (
-                <li
-                  key={link.path}
-                  className="border-b border-line"
-                >
-
+                <li key={link.path} className="border-b border-line">
                   <NavLink
                     to={link.path}
                     onClick={closeMenu}
@@ -354,7 +297,6 @@ export default function Navbar() {
                       }`
                     }
                   >
-
                     <span>{link.name}</span>
 
                     <ArrowUpRight
@@ -363,12 +305,9 @@ export default function Navbar() {
                       aria-hidden="true"
                       className="mobile-navigation-arrow shrink-0 text-primary"
                     />
-
                   </NavLink>
-
                 </li>
               ))}
-
             </ul>
 
             {/* Brand tagline */}
@@ -376,13 +315,9 @@ export default function Navbar() {
             <p className="mt-8 text-sm font-medium text-muted">
               Move money. Move forward.
             </p>
-
           </nav>
-
         </div>
-
       </dialog>
-
     </header>
   );
 }

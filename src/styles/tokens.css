@@ -40,6 +40,11 @@
   --cp-warning-soft: #fef3c7;
 
   --cp-focus: #27658a;
+  /* Primary CTA colours */
+
+--cp-cta: var(--cp-brand);
+--cp-cta-hover: var(--cp-primary);
+--cp-cta-text: #ffffff;
 
   /* =========================
      GRADIENTS
@@ -220,4 +225,7 @@
   --cp-shadow-card: 0 8px 24px rgb(0 0 0 / 0.2);
   --cp-shadow-hover: 0 12px 32px rgb(0 0 0 / 0.3);
   --cp-shadow-floating: 0 20px 40px rgb(0 0 0 / 0.35);
+  --cp-cta: #78b2d3;
+--cp-cta-hover: #a2cce3;
+--cp-cta-text: #101c25;
 }

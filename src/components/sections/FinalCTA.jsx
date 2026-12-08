@@ -1,13 +1,24 @@
 
+import { useId } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
+import EngravedRibbon from "../ui/EngravedRibbon";
 
-export default function FinalCTA() {
+export default function FinalCTA({
+  eyebrow = "Ready when you are",
+  title = "Your next move",
+  accent = "starts here.",
+  description = "Discover a simpler way to manage your business payments and move forward with confidence.",
+  buttonText = "Get started",
+  buttonTo = "/contact",
+}) {
+  const headingId = useId();
+
   return (
     <section
-      aria-labelledby="final-cta-heading"
+      aria-labelledby={headingId}
       className="section-spacing"
     >
       <div className="content-container">
@@ -28,6 +39,19 @@ export default function FinalCTA() {
             className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-80 w-80 rounded-full bg-[#9db6a6]/15 blur-3xl"
           />
 
+          {/* Signature engraved ribbon */}
+
+          <EngravedRibbon
+            className="absolute left-1/2 top-1/2 -z-10 h-full w-[900px] -translate-x-1/2 -translate-y-1/2 text-[#78b2d3] opacity-25 sm:w-[1200px] lg:w-[1600px] lg:opacity-35"
+          />
+
+          {/* Fade behind the content */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#142d40_15%,transparent_75%)]"
+          />
+
           {/* Eyebrow */}
 
           <p className="mb-6 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#78b2d3] sm:text-xs">
@@ -37,7 +61,7 @@ export default function FinalCTA() {
               className="h-px w-6 shrink-0 bg-[#78b2d3] sm:w-8"
             />
 
-            Ready when you are
+            {eyebrow}
 
             <span
               aria-hidden="true"
@@ -49,14 +73,14 @@ export default function FinalCTA() {
           {/* Main heading */}
 
           <h2
-            id="final-cta-heading"
+            id={headingId}
             className="mx-auto max-w-3xl text-page font-semibold leading-[1.05] tracking-[-0.055em] text-[#f3f1e9]"
           >
 
-            Your next move{" "}
+            {title}{" "}
 
             <span className="dark-heading-gradient">
-              starts here.
+              {accent}
             </span>
 
           </h2>
@@ -65,20 +89,19 @@ export default function FinalCTA() {
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#b5c3cb] sm:text-lg">
 
-            Discover a simpler way to manage your business
-            payments and move forward with confidence.
+            {description}
 
           </p>
 
-          {/* Primary CTA */}
+          {/* CTA button */}
 
           <Button
-            to="/contact"
+            to={buttonTo}
             size="lg"
             className="mt-8 bg-[#78b2d3]! text-[#142d40]! hover:bg-[#a2cce3]!"
           >
 
-            Get started
+            {buttonText}
 
             <ArrowUpRight
               size={20}

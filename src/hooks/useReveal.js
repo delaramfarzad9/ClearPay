@@ -1,23 +1,30 @@
+
 import { useEffect, useRef, useState } from "react";
+
+/* Check whether scroll animations should be disabled */
+
+function shouldSkipAnimation() {
+  if (typeof window === "undefined") {
+    return true;
+  }
+
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  );
+}
 
 export default function useReveal() {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+
+  const [isVisible, setIsVisible] = useState(
+    shouldSkipAnimation
+  );
 
   useEffect(() => {
     const element = ref.current;
 
-    if (!element) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (
-      prefersReducedMotion ||
-      !("IntersectionObserver" in window)
-    ) {
-      setIsVisible(true);
+    if (!element || shouldSkipAnimation()) {
       return;
     }
 
@@ -35,8 +42,13 @@ export default function useReveal() {
 
     observer.observe(element);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
-  return { ref, isVisible };
+  return {
+    ref,
+    isVisible,
+  };
 }
